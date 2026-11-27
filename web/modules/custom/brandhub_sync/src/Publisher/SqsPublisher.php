@@ -5,28 +5,17 @@ namespace Drupal\brandhub_sync\Publisher;
 use Drupal\Core\Config\ConfigFactoryInterface;
 use Drupal\brandhub_sync\Diagnostics\SyncDiagnostics;
 
-/**
- * Publishes event messages to Amazon SQS.
- */
+
 final class SqsPublisher implements PublisherInterface {
 
-  /**
-   * Constructs the SQS publisher.
-   */
+
   public function __construct(
     private readonly SqsClientFactory $clientFactory,
     private readonly ConfigFactoryInterface $configFactory,
     private readonly SyncDiagnostics $diagnostics,
   ) {}
 
-  /**
-   * {@inheritdoc}
-   *
-   * @throws \JsonException
-   *   When the message cannot be encoded as JSON.
-   * @throws \LogicException
-   *   When the queue URL is not configured.
-   */
+
   public function publish(array $message): void {
     $settings = $this->configFactory->get('brandhub_sync.settings');
     $configured_queue_url = $settings->get('sqs_queue_url');

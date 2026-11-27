@@ -1,22 +1,21 @@
 name: Drupal CI and Deploy
 
 on:
-  # Every pull request to main must pass the CI checks.
   pull_request:
     branches:
       - main
-  # Publish and deploy only changes pushed to main.
+
   push:
     branches:
       - main
-  # Allow an operator to rern the pipeline from the main branch.
+
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  # Prevent two deployments from changing production at the same time.
+
   group: brandhub-drupal-production
   cancel-in-progress: false
 
@@ -46,13 +45,12 @@ jobs:
         run: composer audit
 
       - name: Check PHP syntax
-        # Check project PHP files while avoiding a redundant scan of vendor packages.
         run: find web/modules/custom web/sites -type f -name '*.php' -print0 | xargs -0 -r -n1 php -l
 
   publish:
     name: Build and publish Drupal image
     needs: ci
-    # Pull requests run checks but must not publish images or use deployment secrets.
+    
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-24.04
     permissions:
